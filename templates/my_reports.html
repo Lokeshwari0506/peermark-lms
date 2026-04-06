@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Reports</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-primary px-4">
+    <span class="navbar-brand fw-bold">PeerMark LMS</span>
+    <div>
+        <span class="text-white me-3">{{ session["user_name"] }}</span>
+        <a href="/dashboard" class="btn btn-outline-light btn-sm me-2">Dashboard</a>
+        <a href="/logout" class="btn btn-outline-light btn-sm">Logout</a>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <h5 class="mb-4">My Submitted Reports</h5>
+
+    {% if reports %}
+    <div class="table-responsive">
+        <table class="table table-bordered bg-white shadow-sm">
+            <thead class="table-primary">
+    <tr>
+        <th>Title</th>
+        <th>Submitted At</th>
+        <th>Assigned Faculty</th>
+        <th>Status</th>
+        <th>Faculty Feedback</th>
+        <th>Revision Notes</th>
+        <th>HOD Approval</th>
+        <th>Action</th>
+    </tr>
+</thead>
+            <tbody>
+    {% for r in reports %}
+    <tr>
+        <td>{{ r["title"] }}</td>
+        <td>{{ r["submitted_at"] }}</td>
+        <td>
+    {% if r["faculty_name"] %}
+        {{ r["faculty_name"] }}<br>
+        <small class="text-muted">{{ r["faculty_email"] }}</small>
+    {% else %}
+        <span class="text-muted">—</span>
+    {% endif %}
+</td>
+        <td>
+            {% if r["status"] == "submitted" %}
+                <span class="badge bg-secondary">Submitted</span>
+            {% elif r["status"] == "peer_reviewed" %}
+                <span class="badge bg-warning text-dark">Peer Reviewed</span>
+            {% elif r["status"] == "faculty_reviewed" %}
+                <span class="badge bg-info text-dark">Faculty Reviewed</span>
+            {% elif r["status"] == "approved" %}
+                <span class="badge bg-success">Approved</span>
+            {% elif r["status"] == "revision" %}
+                <span class="badge bg-danger">Needs Revision</span>
+            {% endif %}
+        </td>
+        <td>
+            {% if r["faculty_feedback"] %}
+                {{ r["faculty_feedback"] }}
+            {% else %}
+                <span class="text-muted">Pending</span>
+            {% endif %}
+        </td>
+        <td>
+            {% if r["revision_notes"] %}
+                <small class="text-muted">{{ r["revision_notes"] }}</small>
+            {% else %}
+                <span class="text-muted">—</span>
+            {% endif %}
+        </td>
+        <td>
+    {% if r["status"] == "approved" %}
+        <span class="badge bg-success">Approved</span><br>
+        <small class="text-muted">{{ r["hod_approval"] }}</small>
+    {% elif r["status"] == "hod_rejected" %}
+        <span class="badge bg-dark">Rejected</span><br>
+        <small class="text-muted">{{ r["hod_approval"] }}</small>
+    {% else %}
+        <span class="text-muted">Pending</span>
+    {% endif %}
+</td>
+        <td>
+            {% if r["status"] == "revision" %}
+                <a href="/resubmit/{{ r['id'] }}"
+                   class="btn btn-danger btn-sm">Resubmit</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info">You have not submitted any reports yet.</div>
+    {% endif %}
+
+    <a href="/submit" class="btn btn-primary mt-2">Submit New Report</a>
+</div>
+</body>
+</html>

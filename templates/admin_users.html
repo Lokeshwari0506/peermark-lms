@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Users</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark px-4">
+    <span class="navbar-brand fw-bold">PeerMark LMS — Admin</span>
+    <div>
+        <span class="text-white me-3">{{ session["user_name"] }}</span>
+        <a href="/dashboard" class="btn btn-outline-light btn-sm me-2">Dashboard</a>
+        <a href="/admin_reports" class="btn btn-outline-light btn-sm me-2">All Reports</a>
+        <a href="/logout" class="btn btn-outline-light btn-sm">Logout</a>
+    </div>
+</nav>
+
+<div class="container mt-5">
+
+    <h5 class="mb-4">All Registered Users</h5>
+
+    <!-- Summary Cards -->
+    <div class="row g-3 mb-4">
+        {% set roles = ["student", "peer_reviewer", "faculty", "hod", "admin"] %}
+        {% for role in roles %}
+        <div class="col">
+            <div class="card text-center shadow-sm">
+                <div class="card-body py-3">
+                    <h4 class="mb-0">
+                        {{ users | selectattr("role", "equalto", role) | list | length }}
+                    </h4>
+                    <small class="text-muted text-capitalize">{{ role.replace("_", " ") }}</small>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Users Table -->
+    <div class="table-responsive">
+        <table class="table table-bordered bg-white shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td>{{ u["id"] }}</td>
+                    <td>{{ u["name"] }}</td>
+                    <td>{{ u["email"] }}</td>
+                    <td>
+                        {% if u["role"] == "student" %}
+                            <span class="badge bg-primary">Student</span>
+                        {% elif u["role"] == "peer_reviewer" %}
+                            <span class="badge bg-warning text-dark">Peer Reviewer</span>
+                        {% elif u["role"] == "faculty" %}
+                            <span class="badge bg-success">Faculty</span>
+                        {% elif u["role"] == "hod" %}
+                            <span class="badge bg-danger">HOD</span>
+                        {% elif u["role"] == "admin" %}
+                            <span class="badge bg-dark">Admin</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if u["id"] != session["user_id"] %}
+                        <a href="/admin_delete_user/{{ u['id'] }}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Are you sure you want to delete this user?')">
+                           Delete
+                        </a>
+                        {% else %}
+                        <span class="text-muted small">You</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Submit Report</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-primary px-4">
+    <span class="navbar-brand fw-bold">PeerMark LMS</span>
+    <div>
+        <span class="text-white me-3">{{ session["user_name"] }}</span>
+        <a href="/dashboard" class="btn btn-outline-light btn-sm me-2">Dashboard</a>
+        <a href="/logout" class="btn btn-outline-light btn-sm">Logout</a>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h5 class="mb-1">Submit Project Report</h5>
+                    <p class="text-muted small mb-4">Your report will be anonymously assigned to 2 peer reviewers</p>
+
+                    {% if success %}
+                    <div class="alert alert-success">{{ success }}</div>
+                    {% endif %}
+
+                    {% if error %}
+                    <div class="alert alert-danger">{{ error }}</div>
+                    {% endif %}
+
+                    <form method="POST" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label class="form-label">Report Title</label>
+                            <input type="text" name="title" class="form-control"
+                                   placeholder="e.g. PeerMark LMS Project Report" required>
+                        </div>
+
+                        <div class="mb-3">
+    <label class="form-label">Select Faculty</label>
+    <select name="faculty_id" class="form-select" required>
+        <option value="">Choose your faculty...</option>
+        {% for f in faculties %}
+        <option value="{{ f['id'] }}">{{ f['name'] }} — {{ f['email'] }}</option>
+        {% endfor %}
+    </select>
+    <div class="form-text">This faculty will review your report after peer review</div>
+</div>
+                        <div class="mb-4">
+                            <label class="form-label">Upload File</label>
+                            <input type="file" name="file" class="form-control"
+                                   accept=".pdf,.doc,.docx" required>
+                            <div class="form-text">Accepted formats: PDF, DOC, DOCX</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Submit Report</button>
+                    </form>
+
+                    <a href="/my_reports" class="btn btn-outline-secondary w-100 mt-2">
+                        View My Submitted Reports
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

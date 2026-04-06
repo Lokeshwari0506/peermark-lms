@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PeerMark LMS - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-primary px-4">
+    <span class="navbar-brand fw-bold">PeerMark LMS</span>
+    <div>
+        <span class="text-white me-3">{{ session["user_name"] }} ({{ session["user_role"] }})</span>
+        <a href="/logout" class="btn btn-outline-light btn-sm">Logout</a>
+    </div>
+</nav>
+
+<div class="container mt-5">
+
+    <!-- STUDENT -->
+    {% if session["user_role"] == "student" %}
+    <h5 class="mb-4">Student Dashboard</h5>
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card text-center p-4 shadow-sm">
+                <h6>Submit Report</h6>
+                <p class="text-muted small">Upload your project report for review</p>
+                <a href="/submit" class="btn btn-primary btn-sm">Go</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center p-4 shadow-sm">
+                <h6>My Reports</h6>
+                <p class="text-muted small">Track your submission status</p>
+                <a href="/my_reports" class="btn btn-primary btn-sm">Go</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- PEER REVIEWER -->
+    {% elif session["user_role"] == "peer_reviewer" %}
+    <h5 class="mb-4">Peer Reviewer Dashboard</h5>
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card text-center p-4 shadow-sm">
+                <h6>Assigned Reports</h6>
+                <p class="text-muted small">Review reports assigned to you</p>
+                <a href="/peer_review" class="btn btn-warning btn-sm">Go</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FACULTY -->
+    {% elif session["user_role"] == "faculty" %}
+    <h5 class="mb-4">Faculty Dashboard</h5>
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card text-center p-4 shadow-sm">
+                <h6>Review Reports</h6>
+                <p class="text-muted small">View peer scores and give feedback</p>
+                <a href="/faculty_review" class="btn btn-success btn-sm">Go</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HOD -->
+    {% elif session["user_role"] == "hod" %}
+    <h5 class="mb-4">HOD Dashboard</h5>
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card text-center p-4 shadow-sm">
+                <h6>Approve Reports</h6>
+                <p class="text-muted small">Give final approval to reviewed reports</p>
+                <a href="/hod_approval" class="btn btn-danger btn-sm">Go</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN -->
+    {% elif session["user_role"] == "admin" %}
+    <h5 class="mb-4">Admin Dashboard</h5>
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card text-center p-4 shadow-sm">
+                <h6>All Users</h6>
+                <p class="text-muted small">View all registered users</p>
+                <a href="/admin_users" class="btn btn-dark btn-sm">Go</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center p-4 shadow-sm">
+                <h6>All Reports</h6>
+                <p class="text-muted small">View all submitted reports</p>
+                <a href="/admin_reports" class="btn btn-dark btn-sm">Go</a>
+            </div>
+        </div>
+    </div>
+
+    {% endif %}
+
+</div>
+</body>
+</html>
